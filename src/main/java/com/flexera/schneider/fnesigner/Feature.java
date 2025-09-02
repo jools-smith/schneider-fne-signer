@@ -6,40 +6,33 @@
 package com.flexera.schneider.fnesigner;
 
 /**
- *
  * @author juliansmith
  */
-public final class Feature
-{
+public final class Feature {
     private final String name;
     private final String version;
     private final int count;
-    
-    protected Feature(final String name, final String version, final int count)
-    {
+
+    Feature(final String name, final String version, final int count) {
         this.name = name;
         this.version = version;
         this.count = count;
     }
 
-    protected String getName()
-    {
-        return name;
+    String getName() {
+        return this.name;
     }
 
-    protected String getVersion()
-    {
-        return version;
+    String getVersion() {
+        return this.version;
     }
 
-    protected int getCount()
-    {
-        return count;
+    int getCount() {
+        return this.count;
     }
 
     @Override
-    public String toString()
-    {
-        return "Feature{" + "name=" + name + ", version=" + version + ", count=" + count + '}';
+    public String toString() {
+        return "Feature{" + "name=" + this.name + ", version=" + this.version + ", count=" + this.count + '}';
     }
 }
