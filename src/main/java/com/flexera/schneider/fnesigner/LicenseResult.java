@@ -9,35 +9,29 @@ package com.flexera.schneider.fnesigner;
  * @author juliansmith
  */
 public final class LicenseResult {
-    public enum Status {
-        Valid, NoFeatureMapping, UnexpectedError
-    }
+  public enum Status {
+    Valid, NoFeatureMapping, UnexpectedError
+  }
 
-    private final Status status;
-    private final String sku;
-    private final String license;
+  private final Status status;
+  private final String sku;
+  private final String license;
 
-    LicenseResult(final String sku, final String license) {
-        this.status = Status.Valid;
-        this.sku = sku;
-        this.license = license;
-    }
+  LicenseResult(final String sku, final String license) {
+    this.status = Status.Valid;
+    this.sku = sku;
+    this.license = license;
+  }
 
-    LicenseResult(final String sku, final Status status) {
-        this.sku = sku;
-        this.status = status;
-        this.license = null;
-    }
+  LicenseResult(final String sku, final Status status) {
+    this.sku = sku;
+    this.status = status;
+    this.license = null;
+  }
 
-    public Status getStatus() {
-        return status;
-    }
+  public Status getStatus() { return this.status; }
 
-    public String getSku() {
-        return sku;
-    }
+  public String getSku() { return this.sku; }
 
-    public String getLicense() {
-        return license;
-    }
+  public String getLicense() { return this.license; }
 }
