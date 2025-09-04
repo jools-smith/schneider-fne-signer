@@ -7,12 +7,22 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+#undef com_flexera_schneider_fnesigner_Nova_novaBuild
+#define com_flexera_schneider_fnesigner_Nova_novaBuild 1756915750LL
 /*
  * Class:     com_flexera_schneider_fnesigner_Nova
  * Method:    process
  * Signature: ()Z
  */
 JNIEXPORT jboolean JNICALL Java_com_flexera_schneider_fnesigner_Nova_process
+  (JNIEnv *, jobject);
+
+/*
+ * Class:     com_flexera_schneider_fnesigner_Nova
+ * Method:    version
+ * Signature: ()Z
+ */
+JNIEXPORT jboolean JNICALL Java_com_flexera_schneider_fnesigner_Nova_version
   (JNIEnv *, jobject);
 
 #ifdef __cplusplus

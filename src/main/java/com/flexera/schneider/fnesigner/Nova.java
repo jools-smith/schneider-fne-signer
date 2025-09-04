@@ -30,7 +30,8 @@ public final class Nova {
   /** populated from native code **/
   private String nativeLibraryVersion;
   private String fneToolkitVersion;
-
+  private String compilerVersion;
+  
   private native boolean process();
 
   private native boolean version();
@@ -53,12 +54,13 @@ public final class Nova {
   public boolean populateIdentity() throws Exception {
     var status = version();
     if (!status) {
-      LOG.error("Cannot retrieve native library version | {}", this.message);
+      LOG.error("Unable to retrive native library version | {}", this.message);
     }
     else {
-      LOG.info("Native library version | {}", this.nativeLibraryVersion);
-      LOG.info("FNE toolkit version| {}", this.fneToolkitVersion);
-
+      LOG.info("Native library | {}", this.nativeLibraryVersion);
+      LOG.info("FNE toolkit | {}", this.fneToolkitVersion);
+      LOG.info("GNU compiler | {}", this.compilerVersion);
+      
       /* call out to JNI to populate the identity field */
       status = process();
       if (!status) {
@@ -66,8 +68,6 @@ public final class Nova {
       }
       else {
         LOG.info("Back-office identity populated");
-
-        // this.identity = DatatypeConverter.printBase64Binary(NovaGenerator.singleton.unpack(this.identity));
       }
     }
     return status;
