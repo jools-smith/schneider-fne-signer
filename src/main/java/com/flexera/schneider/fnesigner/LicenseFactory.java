@@ -5,6 +5,7 @@
  */
 package com.flexera.schneider.fnesigner;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,6 +30,7 @@ import com.flexnet.lm.signer.SignerFactory;
  * @author juliansmith
  */
 public class LicenseFactory implements Serializable {
+  @Serial
   private static final long serialVersionUID = 1L;
 
   private static final Logger LOG = LoggerFactory.getLogger(LicenseFactory.class);
@@ -379,8 +381,8 @@ public class LicenseFactory implements Serializable {
         try {
           final var feature = this.templates.get(sku);
 
-          final var template = String.format(LicenseFactory.licenseTemplate, feature.getName(), this.vendor,
-              feature.getVersion(), "permanent", feature.getCount(), hostid);
+          final var template = String.format(LicenseFactory.licenseTemplate, feature.name(), this.vendor,
+              feature.version(), "permanent", feature.count(), hostid);
 
           results.add(
               new LicenseResult(sku, DatatypeConverter.printBase64Binary(signLicense(publisher, signer, template))));
