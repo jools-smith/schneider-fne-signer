@@ -22,21 +22,21 @@ public final class Nova {
   private final static long novaBuild = 0x68B86826;
 
   /** populated from native code **/
-  private String identity;
+  private final String identity;
 
   /** populated from native code **/
-  private String message;
+  private final String message;
 
   /** populated from native code **/
-  private String nativeLibraryVersion;
-  private String fneToolkitVersion;
-  private String compilerVersion;
+  private final String nativeLibraryVersion;
+  private final String fneToolkitVersion;
+  private final String compilerVersion;
   
   private native boolean process();
 
   private native boolean version();
 
-  /** load native libraries **/
+  // load native libraries
   static {
     LOG.info("Nova License Generator | {} | {}", novaVersion, Long.toHexString(novaBuild).toUpperCase());
 
@@ -51,10 +51,17 @@ public final class Nova {
     });
   }
 
-  public boolean populateIdentity() throws Exception {
+  public Nova() {
+      this.identity = null;
+      this.nativeLibraryVersion = null;
+      this.fneToolkitVersion = null;
+      this.message = null;
+      this.compilerVersion = null;
+  }
+  public boolean populateIdentity() {
     var status = version();
     if (!status) {
-      LOG.error("Unable to retrive native library version | {}", this.message);
+      LOG.error("Unable to retrieve native library version | {}", this.message);
     }
     else {
       LOG.info("Native library | {}", this.nativeLibraryVersion);
@@ -64,7 +71,7 @@ public final class Nova {
       /* call out to JNI to populate the identity field */
       status = process();
       if (!status) {
-        LOG.error("Unable to retrive back-office identity | {}", this.message);
+        LOG.error("Unable to retrieve back-office identity | {}", this.message);
       }
       else {
         LOG.info("Back-office identity populated");
@@ -74,7 +81,7 @@ public final class Nova {
   }
 
   public String getIdentity() throws Exception {
-    /** generate on the fly **/
+    // generate on the fly
     return DatatypeConverter.printBase64Binary(NovaGenerator.singleton.unpack(this.identity));
   }
 
