@@ -9,8 +9,7 @@ package com.flexera.schneider.fnesigner;
  *
  * @author juliansmith
  */
-public class NovaBackofficeIdentity
-{
+public class NovaBackofficeIdentity {
 //    /**
 //     * PublisherIdentityVersion=0
 //     * IdentityName=Nova

@@ -18,7 +18,8 @@ import org.slf4j.LoggerFactory;
 public final class Nova {
   private static final Logger LOG = LoggerFactory.getLogger(Nova.class);
 
-  private final static String version = "2025.09.03";
+  private final static String novaVersion = "2025.09.03";
+  private final static long novaBuild = 0x68B86826;
 
   /** populated from native code **/
   private String identity;
@@ -26,11 +27,18 @@ public final class Nova {
   /** populated from native code **/
   private String message;
 
+  /** populated from native code **/
+  private String nativeLibraryVersion;
+  private String fneToolkitVersion;
+
   private native boolean process();
 
+  private native boolean version();
+
+  /** load native libraries **/
   static {
-    LOG.info("Nova License Generator version {}", version);
-    
+    LOG.info("Nova License Generator | {} | {}", novaVersion, Long.toHexString(novaBuild).toUpperCase());
+
     Stream.of("FlxCore64", "nova-jni").forEach(lib -> {
       try {
         System.loadLibrary(lib);
@@ -43,23 +51,31 @@ public final class Nova {
   }
 
   public boolean populateIdentity() throws Exception {
-    /* call out to JNI to populate the identity field */
-    final var status = process();
+    var status = version();
     if (!status) {
-      LOG.error("Populate identity | {}", this.message);
+      LOG.error("Cannot retrieve native library version | {}", this.message);
     }
     else {
-      LOG.info("Populate identity | {}", this.message);
+      LOG.info("Native library version | {}", this.nativeLibraryVersion);
+      LOG.info("FNE toolkit version| {}", this.fneToolkitVersion);
 
-//      this.identity = DatatypeConverter.printBase64Binary(NovaGenerator.singleton.unpack(this.identity));
+      /* call out to JNI to populate the identity field */
+      status = process();
+      if (!status) {
+        LOG.error("Unable to retrive back-office identity | {}", this.message);
+      }
+      else {
+        LOG.info("Back-office identity populated");
+
+        // this.identity = DatatypeConverter.printBase64Binary(NovaGenerator.singleton.unpack(this.identity));
+      }
     }
-
     return status;
   }
 
   public String getIdentity() throws Exception {
     /** generate on the fly **/
-    return DatatypeConverter.printBase64Binary(NovaGenerator.singleton.unpack(this.identity)); 
+    return DatatypeConverter.printBase64Binary(NovaGenerator.singleton.unpack(this.identity));
   }
 
   public String getMessage() { return this.message; }
