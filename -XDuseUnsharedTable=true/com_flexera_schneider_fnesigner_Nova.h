@@ -25,6 +25,14 @@ JNIEXPORT jboolean JNICALL Java_com_flexera_schneider_fnesigner_Nova_process
 JNIEXPORT jboolean JNICALL Java_com_flexera_schneider_fnesigner_Nova_version
   (JNIEnv *, jobject);
 
+/*
+ * Class:     com_flexera_schneider_fnesigner_Nova
+ * Method:    initialize
+ * Signature: ()Z
+ */
+JNIEXPORT jboolean JNICALL Java_com_flexera_schneider_fnesigner_Nova_initialize
+  (JNIEnv *, jobject);
+
 #ifdef __cplusplus
 }
 #endif
