@@ -54,12 +54,13 @@ public final class Nova {
   }
 
   public Nova() {
-      this.identity = null;
-      this.nativeLibraryVersion = null;
-      this.fneToolkitVersion = null;
-      this.message = null;
-      this.compilerVersion = null;
+      this.identity = "";
+      this.nativeLibraryVersion = "";
+      this.fneToolkitVersion = "";
+      this.message = "";
+      this.compilerVersion = "";
   }
+  
   public boolean populateIdentity() {
     try {
       boolean status;
