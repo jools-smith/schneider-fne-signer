@@ -15,7 +15,7 @@ import javax.xml.bind.DatatypeConverter;
 /**
  * @author jools
  */
-public class NovaGenerator {
+public final class NovaGenerator {
   private final String algorithm;
   private final String instance;
   private String key64;

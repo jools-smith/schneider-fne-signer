@@ -18,8 +18,8 @@ import org.slf4j.LoggerFactory;
 public final class Nova {
   private static final Logger LOG = LoggerFactory.getLogger(Nova.class);
 
-  private final static String novaVersion = "2025.09.03";
-  private final static long novaBuild = 0x68B86826;
+  private final static String novaVersion = "2025.09.09";
+  private final static long novaBuild = 0x68C005FB;
 
   /** populated from native code **/
   private final String identity;
@@ -42,7 +42,7 @@ public final class Nova {
   static {
     LOG.info("Nova License Generator | {} | {}", novaVersion, Long.toHexString(novaBuild).toUpperCase());
 
-    Stream.of("FlxCore64", "nova-jni").forEach(lib -> {
+    Stream.of("FlxCore64", "NovaJni").forEach(lib -> {
       try {
         System.loadLibrary(lib);
         LOG.debug("loaded native library {}", lib);
@@ -82,7 +82,7 @@ public final class Nova {
       /* call out to JNI to populate the identity field */
       status = process();
       if (!status) {
-        throw new AssertionError("UUnable to retrieve back-office identity");  
+        throw new AssertionError("Unable to retrieve back-office identity");  
       }
       
       LOG.info("Back-office identity populated | {}", this.message);

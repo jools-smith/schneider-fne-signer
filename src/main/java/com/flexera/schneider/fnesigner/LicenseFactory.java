@@ -29,7 +29,7 @@ import com.flexnet.lm.signer.SignerFactory;
 /**
  * @author juliansmith
  */
-public class LicenseFactory implements Serializable {
+public final class LicenseFactory implements Serializable {
   @Serial
   private static final long serialVersionUID = 1L;
 
