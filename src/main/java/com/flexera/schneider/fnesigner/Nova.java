@@ -18,8 +18,8 @@ import org.slf4j.LoggerFactory;
 public final class Nova {
   private static final Logger LOG = LoggerFactory.getLogger(Nova.class);
 
-  private final static String novaVersion = "2025.09.10";
-  private final static long novaBuild = 0x68C138D0;
+  private final static String novaVersion = "2025.09.11";
+  private final static long novaBuild = 0x68C2A5DF;
 
   /** populated from native code **/
   private final String identity;
@@ -77,10 +77,10 @@ public final class Nova {
         throw new AssertionError("Unable to retrieve native library version");    
       }
   
-      LOG.info("Native Library | {}", this.nativeLibraryVersion);
-      LOG.info("TRA Version    | {}", this.traVersion);
-      LOG.info("FNE Toolkit    | {}", this.fneToolkitVersion);
-      LOG.info("GNU Toolchain  | {}", this.compilerVersion);
+      LOG.info("Nova Library  | {}", this.nativeLibraryVersion);
+      LOG.info("TRA Version   | {}", this.traVersion);
+      LOG.info("FNE Toolkit   | {}", this.fneToolkitVersion);
+      LOG.info("GNU Toolchain | {}", this.compilerVersion);
       
       /* call out to JNI to populate the identity field */
       status = process();
