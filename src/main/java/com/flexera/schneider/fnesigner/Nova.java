@@ -18,8 +18,8 @@ import org.slf4j.LoggerFactory;
 public final class Nova {
   private static final Logger LOG = LoggerFactory.getLogger(Nova.class);
 
-  private final static String novaVersion = "2025.09.11";
-  private final static long novaBuild = 0x68C2A5DF;
+  private final static String novaVersion = "2025.10.08";
+  private final static long novaBuild = 0x68E63992;
 
   /** populated from native code **/
   private final String identity;
