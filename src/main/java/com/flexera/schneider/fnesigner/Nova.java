@@ -18,8 +18,8 @@ import org.slf4j.LoggerFactory;
 public final class Nova {
   private static final Logger LOG = LoggerFactory.getLogger(Nova.class);
 
-  private final static String novaVersion = "2025.10.08";
-  private final static long novaBuild = 0x68E63992;
+  private final static String novaVersion = "2025.10.15";
+  private final static long novaBuild = 0x68EF6308;
 
   /** populated from native code **/
   private final String identity;
@@ -38,12 +38,13 @@ public final class Nova {
   private native boolean version();
   
   private native boolean initialize();
+ 
 
   // load native libraries
   static {
     LOG.info("Nova License Generator | {} | {}", novaVersion, Long.toHexString(novaBuild).toUpperCase());
 
-    Stream.of("FlxCore64", "NovaJni").forEach(lib -> {
+    Stream.of("NovaJni").forEach(lib -> {
       try {
         System.loadLibrary(lib);
         LOG.debug("loaded native library {}", lib);
@@ -55,11 +56,11 @@ public final class Nova {
   }
 
   public Nova() {
-      this.identity = "";
-      this.nativeLibraryVersion = "";
-      this.fneToolkitVersion = "";
-      this.message = "";
-      this.compilerVersion = "";
+      this.identity = 
+      this.nativeLibraryVersion = 
+      this.fneToolkitVersion = 
+      this.message = 
+      this.compilerVersion = 
       this.traVersion = "";
   }
   
