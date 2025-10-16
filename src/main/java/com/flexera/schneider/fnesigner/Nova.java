@@ -19,7 +19,7 @@ public final class Nova {
   private static final Logger LOG = LoggerFactory.getLogger(Nova.class);
 
   private final static String novaVersion = "2025.10.15";
-  private final static long novaBuild = 0x68EF6308;
+  private final static long novaBuild = 0x68EFA755;
 
   /** populated from native code **/
   private final String identity;
