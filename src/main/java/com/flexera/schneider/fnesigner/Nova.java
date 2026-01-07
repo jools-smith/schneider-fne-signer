@@ -135,7 +135,7 @@ public final class Nova {
 
         var xor = Base64.getDecoder().decode(data);
         var password = Base64.getDecoder().decode(this.identityKeySecret);
-        
+
         for (var i = 0; i < password.length; i++) {
           password[i] ^= xor[i];
         }
@@ -143,7 +143,7 @@ public final class Nova {
         // set actual AES key
         NovaGenerator.singleton.setKey64(Base64.getEncoder().encodeToString(password));
       }
-      
+
       LOG.info("Back-office identity populated | {}", this.message);
 
       this.initialized.set(status);

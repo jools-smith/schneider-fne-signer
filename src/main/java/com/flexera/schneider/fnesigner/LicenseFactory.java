@@ -58,7 +58,7 @@ public final class LicenseFactory implements Serializable {
     }
     finally {
       if (factory.isInitialized()) {
-        LOG.error("Licensing factory initialized");
+        LOG.info("Licensing factory initialized");
       }
       else {
         LOG.error("Unable to resolve licensing properties");
