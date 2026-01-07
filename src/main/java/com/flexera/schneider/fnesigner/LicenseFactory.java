@@ -8,6 +8,7 @@ package com.flexera.schneider.fnesigner;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -15,7 +16,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 
-import javax.xml.bind.DatatypeConverter;
+//import javax.xml.bind.DatatypeConverter;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -73,7 +74,7 @@ public final class LicenseFactory implements Serializable {
     this.nova = new Nova();
 
     // if we can't get the identity then it's all over
-    if (!this.nova.populateIdentity()) {
+    if (!this.nova.populateBackOfficeIdentity()) {
       throw new RuntimeException("Unable to retrieve backoffice identity - " + this.nova.getMessage());
     }
 
@@ -363,8 +364,9 @@ public final class LicenseFactory implements Serializable {
   public List<LicenseResult> generateLicenses(final String hostid, final List<String> skus) throws Exception {
     final var publisher = new PublisherIdentityRecord();
 
-    publisher.parseAll(DatatypeConverter.parseBase64Binary(this.nova.getIdentity()));
-
+//    publisher.parseAll(DatatypeConverter.parseBase64Binary(this.nova.getIdentity()));
+    publisher.parseAll(Base64.getDecoder().decode(this.nova.getIdentity()));
+    
     // OK this should never happen!
     if (publisher.getIdentityType() != PublisherIdentityRecord.IdentityType.BackOffice) {
       LOG.error("Embedded identity is not for a backoffice");
@@ -385,7 +387,8 @@ public final class LicenseFactory implements Serializable {
               feature.version(), "permanent", feature.count(), hostid);
 
           results.add(
-              new LicenseResult(sku, DatatypeConverter.printBase64Binary(signLicense(publisher, signer, template))));
+//              new LicenseResult(sku, DatatypeConverter.printBase64Binary(signLicense(publisher, signer, template))));
+              new LicenseResult(sku, Base64.getEncoder().encodeToString(signLicense(publisher, signer, template))));
         }
         catch (final Throwable ex) {
           results.add(new LicenseResult(sku, Status.UnexpectedError));

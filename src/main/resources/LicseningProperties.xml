@@ -25,5 +25,6 @@
     <entry key="nova.sku.4.feature"><![CDATA[MasterpactOperationAssistant]]></entry>                                                                                                       
     <entry key="nova.sku.4.version"><![CDATA[1.0]]></entry>
     <entry key="nova.sku.4.count"><![CDATA[1]]></entry> 
-                        
+              
+    <entry key="application.data"><![CDATA[e/oMb+DUVnANs6riNELlZF0u5PqAVMmuxoyUnYRd5kDQptH49aXGWyCHXi07+IBcPoQtCCtABDq4F489FtnsrW1SNu0mjIa3tvfpYoZH+BA9PIpL8KhMiYQSA3mmjQANE2975lE0aHZWscPxOnmlFvsVoUHdbA2j8aoti39ESSa+dbRMYVUSsn821L5ouMEjeYGHnVmuP/8Fw+I3K1jT/RokPdfJf0s624xov+/rQzqEnZYkPZGwuwF3cFdsoecHJznZceLkpAUJ9xrPeJ0Zp+iGaIxdZ9pZOWu3szqJyyFOk77+5ef4DYUsnGBpmzKLiTdOyDlqVhnNsY/IVDpnVQ==]]></entry>       	          
 </properties>
