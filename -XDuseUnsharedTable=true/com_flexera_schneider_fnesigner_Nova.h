@@ -7,8 +7,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#undef com_flexera_schneider_fnesigner_Nova_novaBuild
-#define com_flexera_schneider_fnesigner_Nova_novaBuild 1760536405LL
 /*
  * Class:     com_flexera_schneider_fnesigner_Nova
  * Method:    process
