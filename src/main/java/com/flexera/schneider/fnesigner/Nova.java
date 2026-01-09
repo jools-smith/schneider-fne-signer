@@ -6,7 +6,6 @@
 package com.flexera.schneider.fnesigner;
 
 import java.security.GeneralSecurityException;
-import java.time.Instant;
 import java.util.Base64;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -14,33 +13,6 @@ import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-/**
- * epoch wraper
- */
-final class BuildVersion {
-  final long build;
-
-  public BuildVersion(final long build) {
-    this.build = build;
-  }
-
-  public long getBuild() {
-    return this.build;
-  }
-
-  public String getTimestamp() {
-    return Instant.ofEpochMilli(this.build).toString();
-  }
-
-  public String getVersion() {
-    return getTimestamp().substring(0, 10).replace("-", ".");
-  }
-
-  public String getTime() {
-    return getTimestamp().substring(11, 23);
-  }
-}
 
 /**
  * @author juliansmith

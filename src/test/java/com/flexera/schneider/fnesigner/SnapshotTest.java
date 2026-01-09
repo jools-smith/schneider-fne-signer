@@ -8,9 +8,9 @@ package com.flexera.schneider.fnesigner;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
-import javax.xml.bind.DatatypeConverter;
 
 /**
  * @author jools
@@ -57,7 +57,8 @@ public class SnapshotTest {
 
           try (var licenseFile = new FileOutputStream(
               String.format("license-%s-%s.bin", serialNumber, result.getSku()))) {
-            licenseFile.write(DatatypeConverter.parseBase64Binary(result.getLicense()));
+//            licenseFile.write(DatatypeConverter.parseBase64Binary(result.getLicense()));
+            licenseFile.write(Base64.getDecoder().decode(result.getLicense()));
           }
           catch (final IOException e) {
             System.err.println("exception " + e.getMessage());

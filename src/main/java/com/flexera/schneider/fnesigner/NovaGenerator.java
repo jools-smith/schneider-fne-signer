@@ -22,14 +22,13 @@ public final class NovaGenerator {
   private final String algorithm;
   private final String instance;
   private String key64;
-  
 
   // this is the only instance
   final static NovaGenerator singleton = new NovaGenerator();
 
-  static {
-    singleton.key64 = ""; //"T2ybGsO2FrJ0ASK2ZMB9nQ==";
-  }
+//  static {
+//    singleton.key64 = ""; //"T2ybGsO2FrJ0ASK2ZMB9nQ==";
+//  }
 
   public void setKey64(final String key64) { this.key64 = key64; }
 
@@ -37,6 +36,8 @@ public final class NovaGenerator {
 
   private NovaGenerator() {
     this("AES", "AES/CBC/PKCS5Padding");
+    
+    this.key64 = "";
   }
 
   public NovaGenerator(final String algorithm, final String instance) {
