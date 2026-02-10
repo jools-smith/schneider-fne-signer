@@ -53,13 +53,13 @@ public final class Nova {
   private final String fneToolkitVersion;
   private final String compilerVersion;
   private final String traVersion;
-  private final String identityKeySecret;
+//  private final String identityKeySecret;
   /** populated from native code **/
 
   private AtomicBoolean initialized;
 
   public Nova() {
-    this.identity = this.nativeLibraryVersion = this.fneToolkitVersion = this.message = this.compilerVersion = this.traVersion = this.identityKeySecret = "uninitialized";
+    this.identity = this.nativeLibraryVersion = this.fneToolkitVersion = this.message = this.compilerVersion = this.traVersion = "uninitialized";
 
     this.initialized = new AtomicBoolean(false);
   }
@@ -88,36 +88,37 @@ public final class Nova {
       LOG.info("TRA Version   | {}", this.traVersion);
       LOG.info("FNE Toolkit   | {}", this.fneToolkitVersion);
       LOG.info("GNU Toolchain | {}", this.compilerVersion);
-      LOG.info("Secret        | {}", this.identityKeySecret);
+//      LOG.info("Secret        | {}", this.identityKeySecret);
       /* call out to JNI to populate the identity field */
       status = process();
       if (!status) {
         throw new AssertionError("Unable to retrieve back-office identity");
       }
 
-      try (final var in = getClass().getClassLoader().getResourceAsStream("LicseningProperties.xml")) {
-        final var properties = new Properties();
-
-        properties.loadFromXML(in);
-
-        var data = properties.getProperty("application.data");
-        if (data == null) {
-          throw new RuntimeException("application.data property not found");
-        }
-
-        var xor = Base64.getDecoder().decode(data);
-        var password = Base64.getDecoder().decode(this.identityKeySecret);
-
-        for (var i = 0; i < password.length; i++) {
-          password[i] ^= xor[i];
-        }
-
-        // set actual AES key
-        NovaGenerator.singleton.setKey64(Base64.getEncoder().encodeToString(password));
-      }
+      
+//      try (final var in = getClass().getClassLoader().getResourceAsStream("LicseningProperties.xml")) {
+//        final var properties = new Properties();
+//
+//        properties.loadFromXML(in);
+//
+//        var data = properties.getProperty("application.data");
+//        if (data == null) {
+//          throw new RuntimeException("application.data property not found");
+//        }
+//
+//        var xor = Base64.getDecoder().decode(data);
+//        var password = Base64.getDecoder().decode(this.identityKeySecret);
+//
+//        for (var i = 0; i < password.length; i++) {
+//          password[i] ^= xor[i];
+//        }
+//
+//        // set actual AES key
+////        NovaGenerator.singleton.setKey64(Base64.getEncoder().encodeToString(password));
+//      }
 
       LOG.info("Back-office identity populated | {}", this.message);
-
+      LOG.info("Identity | {}", this.identity);
       this.initialized.set(status);
     }
     catch (final Throwable e) {
@@ -134,7 +135,10 @@ public final class Nova {
     }
     else {
 //      return DatatypeConverter.printBase64Binary(NovaGenerator.singleton.unpack(this.identity));
-      return Base64.getEncoder().encodeToString(NovaGenerator.singleton.unpack(this.identity));
+
+//      return Base64.getEncoder().encodeToString(NovaGenerator.singleton.unpack(this.identity));
+      
+      return this.identity;
     }
   }
 

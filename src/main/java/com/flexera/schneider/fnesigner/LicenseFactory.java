@@ -7,7 +7,10 @@ package com.flexera.schneider.fnesigner;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -50,7 +53,11 @@ public final class LicenseFactory implements Serializable {
     final var factory = new LicenseFactory();
 
     try {
-      return factory.load().initialize();
+      factory.load();
+      
+      var status = factory.initialize();
+      
+      return status;
     }
     catch (final Throwable ex) {
       LOG.error("Error caught initializing the licensing factory", ex);
@@ -365,7 +372,43 @@ public final class LicenseFactory implements Serializable {
     final var publisher = new PublisherIdentityRecord();
 
 //    publisher.parseAll(DatatypeConverter.parseBase64Binary(this.nova.getIdentity()));
-    publisher.parseAll(Base64.getDecoder().decode(this.nova.getIdentity()));
+    
+    //DEBUG
+    try {
+      // this works!
+
+//      var d_str = new String(Files.readAllBytes(Paths.get("/home/jools/eclipse-workspace/schneider-fne-signer/backoffice-identity.txt")));
+//      LOG.info("DSTR LEN " + d_str.length());
+//      
+//      var i_str = this.nova.getIdentity();
+//      LOG.info("ISTR LEN " + i_str.length());
+//      
+//      if (d_str.equals(i_str)) {
+//        LOG.info("IDENTITY STRINGS MATCH");
+//      }
+//      else {
+//        for (int i = 1; i < d_str.length(); i++) {
+//          if (!i_str.startsWith(d_str.substring(0, 0))) {
+//            LOG.info("identity strings differ at " + i);
+//            break;
+//          }
+//        }
+//      }
+      
+//      var d_bytes = Files.readAllBytes(Paths.get("/home/jools/eclipse-workspace/schneider-fne-signer/backoffice-identity.bin"));
+      var i_bytes = Base64.getDecoder().decode(this.nova.getIdentity());
+//      if (!Arrays.equals(d_bytes, i_bytes)) {
+//        LOG.info("IDENTITY BUFFERS DO NOT MATCH");
+//      }
+     
+
+//      publisher.parseAll(d_bytes);
+      publisher.parseAll(i_bytes);
+    }
+    catch (final Exception ee) {
+      LOG.error(ee.getClass().getSimpleName() + " | " + ee.getMessage());
+      throw ee;
+    }
     
     // OK this should never happen!
     if (publisher.getIdentityType() != PublisherIdentityRecord.IdentityType.BackOffice) {
